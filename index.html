@@ -243,6 +243,36 @@ footer a{color:#ff9fb3}
 .sticky div b{display:inline;font-size:20px;color:var(--ink)}
 .sticky .btn{margin-left:auto;min-height:50px;padding:10px 22px;font-size:16px}
 @media(max-width:760px){.sticky.on{display:flex}}
+
+/* ===== checkout pop-up ===== */
+dialog.co{border:0;padding:0;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:28px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px #3b222899;overflow:auto}
+dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
+.co form{padding:26px clamp(18px,5vw,30px) 22px;display:grid;gap:16px}
+.co-head{display:flex;align-items:flex-start;gap:12px}
+.co-head img{width:48px;height:48px;border-radius:50%;flex:none}
+.co-head h2{font-size:21px;line-height:1.2;margin:0}
+.co-head p{margin:2px 0 0;color:var(--soft);font-size:14px;font-weight:700}
+.co-x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.co-sum{display:flex;justify-content:space-between;align-items:center;background:var(--pink2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:800}
+.co-sum b{font-size:24px;color:var(--rose)}
+.co input{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.co input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 25%,transparent)}
+.co-sec{display:grid;gap:8px}
+.co-lab{font-weight:800;font-size:14px}
+.co-hint{color:var(--soft);font-size:13px;font-weight:600;margin-top:-2px}
+.co-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-card{padding:15px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:50px}
+.co-card.StripeElement--focus{border-color:var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 25%,transparent)}
+.co-card.StripeElement--invalid{border-color:#b3261e}
+.co-price{display:flex;align-items:baseline;gap:10px}
+.co-price s{color:var(--soft);font-weight:800;font-size:18px;text-decoration-thickness:2px;opacity:.75}
+.co-timer{display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px 0 0;color:var(--soft);font-size:14px;font-weight:700}
+.co-timer .dot{width:7px;height:7px;border-radius:50%;background:var(--rose);flex:none}
+.co-timer b{color:var(--ink);font-variant-numeric:tabular-nums}
+.co-err{color:#b3261e;font-weight:700;font-size:14px;margin:0;min-height:1em}
+.co .btn{width:100%}
+.co .btn[disabled]{opacity:.6;cursor:progress}
+.co-safe{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--soft);font-size:13px;font-weight:700;margin:0;text-align:center}
 </style>
 </head>
 <body>
@@ -450,6 +480,22 @@ footer a{color:#ff9fb3}
  <p style="margin:8px auto 0">Made with love (and a lot of yarn) in Seattle. Digital product: no physical items are shipped.</p>
 </footer>
 
+<dialog class="co" id="checkout" aria-labelledby="coTitle">
+ <form id="coForm" novalidate>
+  <div class="co-head"><img src="img/logo.png" alt=""><div><h2 id="coTitle">Course + 1,000+ Books</h2><p>Learn Crochet with Sana · instant access</p></div><button type="button" class="co-x" id="coClose" aria-label="Close checkout">×</button></div>
+  <div class="co-sum"><span class="co-total">Total today</span><span class="co-price"><s id="coOld" hidden></s><b id="coAmount">$49</b></span></div>
+  <p class="co-timer" id="coTimer" hidden><span class="dot"></span>Launch price ends in <b id="coLeft"></b></p>
+  <div class="co-sec"><label class="co-lab" for="coEmail">Email</label>
+   <input id="coEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+   <span class="co-hint">Your course access is sent here</span></div>
+  <div class="co-sec"><span class="co-lab" id="coCardLab">Card details</span>
+   <div class="co-card" id="coNum" aria-labelledby="coCardLab"></div>
+   <div class="co-row"><div class="co-card" id="coExp" aria-label="Expiry date"></div><div class="co-card" id="coCvc" aria-label="Security code"></div></div></div>
+  <p class="co-err" id="coErr" role="alert"></p>
+  <button class="btn" id="coPay" type="submit">Get Course + Books</button>
+  <p class="co-safe"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>Secure card payment by Stripe · one-time, no subscription</p>
+ </form>
+</dialog>
 <div class="sticky" id="sticky"><div>+ 1,000 FREE ebooks<span class="sticky-price"><s class="p-old">$99</s><b class="p-price">$49</b></span></div><a class="btn buy" href="#offer">Start learning</a></div>
 
 <script>
@@ -639,6 +685,71 @@ footer a{color:#ff9fb3}
  $('#prev').addEventListener('click', () => step(-1));
  $('#next').addEventListener('click', () => step(1));
  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+
+ // ===== on-page Stripe card checkout (server code in /api, keys in env vars) =====
+ if (!CONFIG.checkoutUrl) {
+  const dlg = $('#checkout'), form = $('#coForm'), err = $('#coErr'), pay = $('#coPay'), payLabel = pay.textContent;
+  let stripe, card, cfg, loading, tick;
+  const money = (a, c) => new Intl.NumberFormat(undefined, { style: 'currency', currency: c, minimumFractionDigits: a % 100 ? 2 : 0 }).format(a / 100);
+  // Cut price + countdown only show when the server has a real launch deadline (LAUNCH_ENDS); after it, the regular price is charged.
+  const showPrice = () => {
+   $('#coAmount').textContent = money(cfg.amount, cfg.currency);
+   const end = cfg.launchEnds && Date.parse(cfg.launchEnds), on = end && cfg.regularAmount && end > Date.now();
+   $('#coOld').hidden = $('#coTimer').hidden = !on;
+   clearInterval(tick);
+   if (!on) return;
+   $('#coOld').textContent = money(cfg.regularAmount, cfg.currency);
+   const draw = () => {
+    const ms = end - Date.now();
+    if (ms <= 0) { clearInterval(tick); loading = null; return loadStripe(); }   // deadline passed: reload the real price
+    const t = Math.floor(ms / 1000), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+    $('#coLeft').textContent = (d ? d + 'd ' : '') + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(sec).padStart(2, '0') + 's';
+   };
+   draw(); tick = setInterval(draw, 1000);
+  };
+  const loadStripe = () => loading ||= (async () => {
+   cfg = await fetch('/api/config').then(r => r.ok ? r.json() : Promise.reject());
+   showPrice();
+   if (card) return;
+   if (!cfg.publishableKey) throw new Error('no key');
+   if (!window.Stripe) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://js.stripe.com/v3/'; s.onload = ok; s.onerror = no; document.head.append(s); });
+   stripe = Stripe(cfg.publishableKey);
+   const elements = stripe.elements({ fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Nunito:wght@600&display=swap' }] });
+   const cs = getComputedStyle(document.body);
+   const style = { base: { fontFamily: 'Nunito, system-ui, sans-serif', fontSize: '16px', fontWeight: '600', color: cs.color, '::placeholder': { color: '#a98a91' } }, invalid: { color: '#b3261e' } };
+   card = elements.create('cardNumber', { style, showIcon: true, placeholder: 'Card number' });
+   const parts = [card, elements.create('cardExpiry', { style, placeholder: 'MM / YY' }), elements.create('cardCvc', { style, placeholder: 'CVC' })];
+   parts[0].mount('#coNum'); parts[1].mount('#coExp'); parts[2].mount('#coCvc');
+   const errs = {};
+   parts.forEach((p, i) => p.on('change', e => { errs[i] = e.error ? e.error.message : ''; err.textContent = Object.values(errs).find(Boolean) || ''; }));
+  })();
+  const open = e => {
+   e.preventDefault(); err.textContent = ''; dlg.showModal(); $('#coEmail').focus();
+   loadStripe().catch(() => { loading = null; err.textContent = 'Checkout is not available right now. Please try again in a moment.'; });
+  };
+  $$('.buy').forEach(a => a.addEventListener('click', open));
+  $('#coClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  form.addEventListener('submit', async e => {
+   e.preventDefault(); err.textContent = '';
+   const email = $('#coEmail').value.trim();
+   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return $('#coEmail').focus(); }
+   if (!card) { err.textContent = 'Card form is still loading.'; return; }
+   pay.disabled = true; pay.textContent = 'Processing…';
+   try {
+    const r = await fetch('/api/create-payment-intent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'Payment could not be started.');
+    const { error, paymentIntent } = await stripe.confirmCardPayment(d.clientSecret, { payment_method: { card, billing_details: { email } }, receipt_email: email });
+    if (error) throw error;
+    location.href = '/thank-you.html?payment_intent=' + encodeURIComponent(paymentIntent.id) + '&redirect_status=' + paymentIntent.status;
+   } catch (x) {
+    err.textContent = x.message || 'Payment failed. Please try again.';
+    pay.disabled = false; pay.textContent = payLabel;
+   }
+  });
+ }
 
  // abbreviation decoder
  const out = $('#out'), inp = $('#abbr');

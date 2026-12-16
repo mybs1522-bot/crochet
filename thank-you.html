@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Welcome! Your crochet course is ready</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7f8,#1f1316);--ink:light-dark(#3b2228,#f6e4e8);--soft:light-dark(#6e4f56,#cfb1b8);--pink2:light-dark(#fbeaec,#2b1a1e);--rose:light-dark(#c4546c,#ec8aa0);--roseInk:light-dark(#fff,#2a1116);--card:light-dark(#fff,#2a1a1e);--line:light-dark(#ecc9cf,#4d3037)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;padding:24px 16px}
+main{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(24px,6vw,44px);text-align:center;box-shadow:0 30px 70px -40px #7a2c3d80}
+.logo{width:84px;height:84px;border-radius:50%}
+h1{font-size:clamp(28px,6vw,36px);line-height:1.15;margin:12px 0 6px}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--rose);font-size:26px;line-height:1.1;margin:0}
+p{margin:10px 0}
+.soft{color:var(--soft)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 24px;border-radius:999px;background:var(--rose);color:var(--roseInk);font:inherit;font-weight:900;font-size:18px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 22px -10px var(--rose);margin:12px 0 0}
+.ghost{background:transparent;color:var(--rose);border:2px solid var(--rose);box-shadow:none;font-size:16px;min-height:48px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.mail{background:var(--pink2);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:22px 0 0;font-size:15px}
+.steps{text-align:left;margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pink2);color:var(--rose);display:grid;place-items:center;font-size:14px}
+.msg{min-height:1.4em;font-weight:700;font-size:14px}
+.sign{font-family:Sacramento,cursive;font-size:44px;line-height:1;color:var(--rose);margin-top:18px}
+[hidden]{display:none!important}
+.spin{width:42px;height:42px;margin:24px auto;border-radius:50%;border:4px solid var(--line);border-top-color:var(--rose);animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+</style>
+</head>
+<body>
+<main>
+ <img class="logo" src="img/logo.png" alt="Learn Crochet with Sana">
+
+ <section id="loading">
+  <h1>Confirming your payment…</h1>
+  <div class="spin" role="status" aria-label="Loading"></div>
+ </section>
+
+ <section id="ok" hidden>
+  <p class="hand">You're in!</p>
+  <h1>Welcome, <span id="name">friend</span> 🧶</h1>
+  <p class="soft">Your course and your 1,000+ pattern ebooks are ready. Bookmark this page, it's your access page.</p>
+  <a class="btn" id="course" href="#" target="_blank" rel="noopener">Open the course</a>
+  <a class="btn ghost" id="ebooks" href="#" target="_blank" rel="noopener">Get the 1,000+ pattern ebooks</a>
+  <ol class="steps">
+   <li><b class="n">1</b><span>Grab any hook and a ball of smooth, light-coloured yarn.</span></li>
+   <li><b class="n">2</b><span>Open Day 1 and give it 20 quiet minutes.</span></li>
+   <li><b class="n">3</b><span>One lesson a day. By Day 7 you'll be holding something you made.</span></li>
+  </ol>
+  <div class="mail">
+   <span id="mailNote">We've emailed your access links to <b id="email"></b>.</span>
+   Not in your inbox? Check spam or promotions, or
+   <button class="btn ghost" id="resend" type="button">Resend my access email</button>
+   <p class="msg" id="msg" role="status"></p>
+  </div>
+  <div class="sign">Sana</div>
+ </section>
+
+ <section id="pending" hidden>
+  <h1>Your payment is processing</h1>
+  <p class="soft">This can take a minute. Refresh this page shortly. Your access email will arrive as soon as it's confirmed.</p>
+  <button class="btn" type="button" onclick="location.reload()">Refresh</button>
+ </section>
+
+ <section id="fail" hidden>
+  <h1>We couldn't confirm a payment</h1>
+  <p class="soft" id="failText">No money has been taken for this attempt. You can try again with another card.</p>
+  <a class="btn" href="/#offer">Back to checkout</a>
+ </section>
+</main>
+<script>
+{
+ const $ = s => document.querySelector(s);
+ const show = id => ['loading', 'ok', 'pending', 'fail'].forEach(k => $('#' + k).hidden = k !== id);
+ const q = new URLSearchParams(location.search);
+ const pi = q.get('payment_intent');
+ const status = q.get('redirect_status');
+
+ async function check(tries = 0) {
+  if (!pi) return show('fail');
+  if (status === 'failed') return show('fail');
+  try {
+   const r = await fetch('/api/verify?payment_intent=' + encodeURIComponent(pi));
+   const d = await r.json();
+   if (!d.ok) {
+    // Stripe can take a few seconds to mark a card payment succeeded.
+    if (tries < 4) return setTimeout(() => check(tries + 1), 1500);
+    return show(status === 'processing' ? 'pending' : 'fail');
+   }
+   $('#name').textContent = d.name || 'friend';
+   $('#email').textContent = d.email || 'your email';
+   if (!d.emailed) $('#mailNote').textContent = 'Your access email is on its way.';
+   d.courseUrl ? $('#course').href = d.courseUrl : $('#course').hidden = true;
+   d.ebooksUrl ? $('#ebooks').href = d.ebooksUrl : $('#ebooks').hidden = true;
+   history.replaceState(null, '', location.pathname + '?payment_intent=' + encodeURIComponent(pi));   // keeps a clean, bookmarkable link
+   show('ok');
+  } catch {
+   if (tries < 4) return setTimeout(() => check(tries + 1), 1500);
+   $('#failText').textContent = 'We could not reach the server. Please refresh this page in a moment.';
+   show('fail');
+  }
+ }
+ check();
+
+ $('#resend').addEventListener('click', async () => {
+  const b = $('#resend'), m = $('#msg');
+  b.disabled = true; m.textContent = 'Sending…';
+  try {
+   const r = await fetch('/api/resend-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ payment_intent: pi }) });
+   const d = await r.json();
+   m.textContent = r.ok ? 'Sent! It should arrive within a minute.' : (d.error || 'Could not send. Please try again.');
+  } catch { m.textContent = 'Could not send. Please try again.'; }
+  setTimeout(() => { b.disabled = false; }, 60000);
+ });
+}
+</script>
+</body>
+</html>

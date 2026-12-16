@@ -1,7 +1,12 @@
 # images the page no longer uses
-img/joy/
+.claude/
+.env
+.env.local
+.vercel/
 img/circle.jpg
 img/hero.jpg
+img/joy/
+img/sana-hero.jpg
 img/squares.jpg
 img/teach.jpg
-img/sana-hero.jpg
+node_modules/
