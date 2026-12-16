@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Learn Crochet with Sana</title>
+<meta name="claude:search" content="A mobile-friendly sales page for a beginner crochet course that comes with a bonus library of step-by-step pattern ebooks for bags, toys, flowers and more. Visitors read what's inside, flip through crochet tips, decode stitch abbreviations, read the teacher's story and buy with one button. Soft pink with rose accents, handwritten touches and one-line drawings over photos of hands crocheting.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A gentle beginner crochet course by Sana, with 1,000+ step-by-step pattern ebooks free. One price, instant access, yours forever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800;900&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff7f8,#1f1316);--ink:light-dark(#3b2228,#f6e4e8);--soft:light-dark(#6e4f56,#cfb1b8);
+ --pink:light-dark(#f7dde0,#3a2329);--pink2:light-dark(#fbeaec,#2b1a1e);--rose:light-dark(#c4546c,#ec8aa0);--roseInk:light-dark(#fff,#2a1116);
+ --card:light-dark(#ffffff,#2a1a1e);--line:light-dark(#ecc9cf,#4d3037);--deep:light-dark(#3b2228,#120a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--rose)}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:900;letter-spacing:-.01em}
+h1{font-size:clamp(34px,6.4vw,54px)}
+h2{font-size:clamp(28px,4.6vw,42px)}
+h3{font-size:20px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,18px)}
+.in{max-width:1180px;margin:0 auto}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--rose);font-size:26px;line-height:1.1}
+.script{font-family:Sacramento,cursive;font-weight:400}
+.lead{font-size:19px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:999px;background:var(--rose);color:var(--roseInk);font-weight:900;font-size:18px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 22px -10px var(--rose)}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ghost{background:transparent;color:var(--rose);box-shadow:none;border:2px solid var(--rose)}
+
+/* top */
+.bar{background:var(--deep);color:#fbe7ea;text-align:center;font-size:14px;font-weight:700;padding:9px 16px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:18px;padding:8px max(5vw,18px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+nav .brand img{width:44px;height:44px;border-radius:50%}
+nav .brand span{font-family:Sacramento,cursive;font-size:30px;line-height:1}
+nav .links{display:flex;gap:18px}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+nav .btn{min-height:44px;padding:8px 18px;font-size:15px;white-space:nowrap}
+@media(max-width:760px){nav .links{display:none}}
+
+/* hero */
+.hero{background:var(--pink)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px #7a2c3d80}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.photo .note{position:absolute;left:16px;bottom:16px;background:#fff8f9;color:#3b2228;border-radius:16px;padding:10px 14px;font-family:Caveat,cursive;font-size:22px;font-weight:700;line-height:1.1;max-width:70%;box-shadow:0 10px 24px -14px #0006}
+.draw path{fill:none;stroke:#fff8f0;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:ink 2.6s .4s ease-in-out forwards}
+.draw path.h{stroke:#ff9fb3;animation-delay:2.6s;animation-duration:1.4s}
+@keyframes ink{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+.price b{font-size:46px;font-weight:900;line-height:1}
+.price span{color:var(--soft);font-weight:700}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding:0;list-style:none;font-size:15px;font-weight:700;color:var(--soft)}
+.trust li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rose);margin-right:8px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .photo{order:-1;aspect-ratio:5/4}}
+.hero .in{display:block}
+.stage{max-width:1040px;margin-inline:auto;position:relative;aspect-ratio:16/9;border-radius:clamp(16px,2.4vw,28px);overflow:hidden;background:#3b2228;box-shadow:0 30px 60px -30px #7a2c3d90}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(#21100fcc,#21100f55 32%,#21100f00 55%),linear-gradient(0deg,#21100f80,#21100f00 30%);pointer-events:none}
+.hv-top{position:absolute;inset:0 0 auto;z-index:1;padding:clamp(14px,3.4vw,44px) clamp(14px,3vw,40px) 0;text-align:center}
+.hv-top h1{color:#fff;margin:0;font-size:clamp(23px,5.4vw,66px);line-height:1.04;letter-spacing:-.01em;text-shadow:0 2px 20px #0009}
+.hv-top h1 span{display:block;font-family:Caveat,cursive;font-weight:700;color:#ffd3dc;font-size:.66em;letter-spacing:0;margin-top:.12em}
+.hv-beat{position:absolute;z-index:1;left:50%;bottom:clamp(10px,2.6vw,30px);transform:translateX(-50%);margin:0;background:#fff8f9eb;color:#3b2228;border-radius:999px;padding:.4em 1em;font-weight:800;font-size:clamp(12px,1.7vw,19px);white-space:nowrap;transition:opacity .4s,transform .4s;box-shadow:0 8px 20px -10px #0008}
+.hv-beat.out{opacity:0;transform:translate(-50%,6px)}
+@media(max-width:600px){.hv-top h1 span{font-size:18px}.stage{margin-inline:-6px}}
+.hero-copy{max-width:760px;margin:clamp(22px,4vw,40px) auto 0;text-align:center}
+.hero-copy .price{justify-content:center}.hero-copy .trust{justify-content:center}
+
+
+/* what you get */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.card>img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
+.card .body{padding:22px clamp(18px,3vw,28px) 26px}
+.tag{display:inline-block;background:var(--pink);color:var(--rose);font-weight:900;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.mods{list-style:none;margin:10px 0 0;padding:0;counter-reset:m}
+.mods li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.mods li::before{counter-increment:m;content:'Day\A' counter(m);white-space:pre;line-height:1;font-size:11px;text-align:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:var(--rose);font-weight:900;display:grid;place-items:center}
+.mods b{display:block}
+.mods small{color:var(--soft);font-size:15px}
+.lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.lib div{background:var(--pink2);border-radius:16px;padding:12px 14px}
+.lib b{display:block;font-size:24px;color:var(--rose);line-height:1.1}
+.lib span{font-weight:700;font-size:15px}
+.fine{font-size:14px;color:var(--soft);margin-top:10px}
+
+/* ebook shelf: two fast rows moving in opposite directions */
+.shelf{background:var(--pink2);padding-bottom:clamp(40px,6vw,72px);overflow:hidden}
+.row{display:flex;gap:16px;width:max-content;padding:10px 0;animation:slide 38s linear infinite}
+.row.rev{animation-direction:reverse;animation-duration:42s}
+.row:hover,.row.paused{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.book{flex:none;width:150px;border-radius:6px 16px 16px 6px;overflow:hidden;background:var(--c);box-shadow:inset 7px 0 0 #0000001f,0 14px 24px -16px #5a1f2c90;color:#3b2228;cursor:pointer;border:0;padding:0;text-align:left;font:inherit}
+.book img{display:block;width:calc(100% - 22px);aspect-ratio:3/4;height:auto;object-fit:cover;margin:8px 8px 8px 14px;border-radius:10px}
+.book div{background:#fff8f9;margin:0 8px 8px 14px;border-radius:10px;padding:8px 10px}
+.book{position:relative}.book .free{position:absolute;top:14px;right:14px;z-index:1;background:#c4546c;color:#fff;font-weight:900;font-size:12px;letter-spacing:.08em;padding:4px 9px;border-radius:999px;box-shadow:0 4px 10px -4px #5a1f2c99}.freebadge{display:inline-block;background:#c4546c;color:#fff;font-weight:900;padding:4px 12px;border-radius:999px;font-size:15px;letter-spacing:.04em;margin-bottom:10px}.freenote{font-weight:800;color:var(--rose)}
+.book b{display:block;font-size:14px;line-height:1.2}
+.book small{display:block;font-size:13px;color:#8a5a64;font-weight:700}
+@media(prefers-reduced-motion:reduce){.row{animation:none;overflow-x:auto;width:auto;padding-inline:18px}}
+video.v{display:block;width:100%;height:100%;object-fit:cover}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--pink);border-radius:24px;padding:22px}
+.step svg{width:64px;height:64px;margin-bottom:6px}
+.step svg *{fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* tidbits */
+.tid{background:var(--deep);color:#fbe7ea}
+.tid .lead{color:#e6c3ca}
+.tid .hand{color:#ff9fb3}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:22px;scrollbar-width:thin}
+.tip{flex:0 0 min(84%,330px);scroll-snap-align:start;background:#fff8f9;color:#3b2228;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.tip svg{width:100%;height:110px;background:#fbe3e7;border-radius:16px}
+.tip svg *{fill:none;stroke:#3b2228;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tip svg .r{stroke:#c4546c}
+.tip h3{margin:6px 0 0}
+.tip p{margin:0;font-size:16px;color:#6e4f56}
+.tip .k{font-family:Caveat,cursive;font-size:20px;font-weight:700;color:#c4546c}
+.ctrl{display:flex;gap:10px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:2px solid #ff9fb3;background:transparent;color:#fbe7ea;font-size:22px;cursor:pointer}
+.dec{margin-top:30px;background:#ffffff14;border-radius:24px;padding:22px}
+.dec label{font-weight:800;display:block;margin-bottom:8px}
+.dec input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:2px solid #ff9fb3;background:#fff8f9;color:#3b2228}
+.out{margin-top:12px;font-size:18px;min-height:2.4em}
+.out b{color:#ff9fb3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #ff9fb3;background:transparent;color:#fbe7ea;font:700 15px Nunito,sans-serif;cursor:pointer}
+
+/* story */
+.story .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:820px){.story .in{grid-template-columns:minmax(0,1fr)}.polar{max-width:260px;margin-inline:auto}}
+.polar{background:#fff;padding:12px 12px 46px;border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 24px 50px -28px #7a2c3d90;position:relative;max-width:420px}
+.polar img{aspect-ratio:1;object-fit:cover;width:100%}
+.polar span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:Caveat,cursive;font-size:24px;color:#3b2228;font-weight:700}
+.story p{font-size:18px}
+.quote{font-family:Caveat,cursive;font-size:clamp(28px,4vw,36px);line-height:1.15;color:var(--rose);border-left:4px solid var(--rose);padding-left:18px;margin:26px 0}
+.sign{font-family:Sacramento,cursive;font-size:56px;line-height:1;color:var(--rose);margin-top:8px}
+
+/* fit */
+.fit{background:var(--pink)}
+.fit .two{margin-top:20px}
+.fit ul{margin:0;padding:0;list-style:none}
+.fit li{padding:10px 0 10px 34px;position:relative;border-top:1px dashed var(--line)}
+.fit li::before{position:absolute;left:0;top:10px;font-weight:900}
+.yes li::before{content:"✓";color:var(--rose)}
+.no li::before{content:"–";color:var(--soft)}
+
+/* offer */
+.offer .box{max-width:720px;margin:0 auto;background:var(--card);border:3px solid var(--rose);border-radius:32px;padding:clamp(22px,4vw,40px);text-align:center;position:relative}
+.offer .ribbon{position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:var(--rose);color:var(--roseInk);font-weight:900;padding:6px 18px;border-radius:999px;white-space:nowrap;font-size:15px}
+.offer ul{list-style:none;padding:0;margin:18px 0;text-align:left}
+.offer li{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--line);font-weight:700}
+.offer li::before{content:"✓";color:var(--rose);font-weight:900}
+.offer .btn{width:100%;font-size:20px;min-height:62px}
+.guar{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:18px;color:var(--soft);font-size:15px;text-align:left}
+.guar svg{flex:none;width:46px;height:46px}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:14px 34px 14px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:26px;color:var(--rose)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+.faq .in{max-width:820px}
+
+/* circle + footer */
+.join{background:var(--pink);text-align:center}
+.join p{margin-inline:auto}
+.circlevid{max-width:420px;aspect-ratio:4/5;margin:6px auto 24px;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px #7a2c3d80}
+.makes{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(96px,27vw,150px);grid-auto-flow:dense;gap:10px;margin:20px 0 8px}
+.makes figure{margin:0;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 14px 26px -18px #7a2c3d99;animation:pop .6s both}
+.makes figure:nth-child(1),.makes figure:nth-child(8){grid-column:span 2;grid-row:span 2}
+.makes figure:nth-child(5){grid-row:span 2}
+@media(min-width:820px){.makes{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,150px);gap:14px}.makes figure:nth-child(1){grid-area:1/1/3/3}.makes figure:nth-child(2){grid-area:1/3/2/4}.makes figure:nth-child(3){grid-area:1/4/3/5}.makes figure:nth-child(4){grid-area:1/5/2/6}.makes figure:nth-child(5){grid-area:2/3/3/4}.makes figure:nth-child(6){grid-area:2/5/3/6}.makes figure:nth-child(7){grid-area:3/1/5/2}.makes figure:nth-child(8){grid-area:3/2/5/4}.makes figure:nth-child(9){grid-area:3/4/4/5}.makes figure:nth-child(10){grid-area:3/5/4/6}.makes figure:nth-child(11){grid-area:4/4/5/6}}
+.makes img{width:100%;height:100%;object-fit:cover}
+.makes figcaption{position:absolute;left:6px;bottom:6px;background:#fff8f9ee;color:#3b2228;font-weight:800;font-size:11px;padding:3px 8px;border-radius:999px;white-space:nowrap}
+@media(min-width:600px){.makes figcaption{font-size:13px;left:8px;bottom:8px;padding:4px 10px}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.give{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;text-align:center;margin:26px 0 6px}
+.gv{display:inline-flex;align-items:center;gap:10px;background:#fff8f9;color:var(--rose);border-radius:999px;padding:6px 18px 6px 8px;box-shadow:0 12px 24px -16px #7a2c3d99}
+.give .gl{flex-basis:100%}@media(max-width:600px){.give{font-size:24px;gap:8px}.gv{padding:4px 14px 4px 6px;gap:6px}.ic{width:40px}}
+.give .plus{color:var(--rose);font-weight:900}
+.ic{width:clamp(46px,6vw,58px);height:auto;overflow:visible}
+.ic path,.ic rect{fill:none;stroke:#c4546c;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ic-course .scr{fill:#fde0e6}.ic-course .play{fill:#c4546c;stroke:none;transform-origin:33px 29px;animation:pulse 1.6s ease-in-out infinite}
+.ic-course .yarn{stroke:#e88aa0;stroke-dasharray:70;stroke-dashoffset:70;animation:thread 3s ease-in-out infinite}
+.ic-book .cover{fill:#fde0e6}.ic-book .pg{fill:#fff8f9;transform-origin:32px 32px;animation:flip 3s ease-in-out infinite}
+.ic-book .pg2{animation-delay:1.5s}.ic-book .heart{fill:#ff9fb3;stroke:none;transform-origin:44px 9px;animation:float 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+@keyframes thread{50%{stroke-dashoffset:0}100%{stroke-dashoffset:-70}}
+@keyframes flip{0%,15%{transform:scaleX(1)}50%{transform:scaleX(-1)}85%,100%{transform:scaleX(-1);opacity:0}}
+@keyframes float{50%{transform:translateY(-5px) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.ic *,.makes figure{animation:none!important}.ic-course .yarn{stroke-dashoffset:0}}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:22px}
+.tcard{position:relative;background:#fff8f9;border-radius:22px;padding:20px 20px 18px;box-shadow:0 16px 30px -22px #7a2c3d99;display:flex;flex-direction:column;gap:12px}
+.tcard .stars{color:#e8a33d;letter-spacing:2px;font-size:18px}
+.tcard blockquote{margin:0;font-size:16px;line-height:1.55;color:#3b2228}
+.tcard .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.tcard .av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--c)}
+.tcard .who b{display:block;color:#3b2228}.tcard .who small{display:block;color:#8a5a64;font-weight:700}
+.tcard .made{display:inline-block;background:#fde0e6;color:#c4546c;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;align-self:flex-start}
+.tcard .sample{position:absolute;top:14px;right:14px;background:#3b2228;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:3px 9px}
+.demo-note{background:#fff3cd;color:#6b4d00;border:1px dashed #d9a400;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;margin-top:14px}
+.joygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;grid-auto-flow:dense;gap:12px;margin-top:22px}
+@media(min-width:820px){.joygrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:16px}}
+.joygrid figure{position:relative;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 18px 34px -22px #7a2c3d90}
+.joygrid .w{grid-column:span 2}.joygrid .t{grid-row:span 2}
+.joygrid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.joygrid figure:hover img{transform:scale(1.04)}
+.joygrid figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(#21100f00,#21100fc0);color:#fff;font-family:Caveat,cursive;font-weight:700;font-size:clamp(19px,2vw,24px);line-height:1.05}
+@media(prefers-reduced-motion:reduce){.joygrid img{transition:none}}
+footer{background:var(--deep);color:#e6c3ca;font-size:14px;text-align:center;padding:34px 18px 110px}
+footer .script{font-size:38px;color:#fbe7ea;display:block}
+footer a{color:#ff9fb3}
+
+/* sticky mobile buy */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px #0005}
+.sticky div{line-height:1.2;font-size:14px;color:var(--soft)}
+.sticky div b{display:block;font-size:20px;color:var(--ink)}
+.sticky .btn{margin-left:auto;min-height:50px;padding:10px 22px;font-size:16px}
+@media(max-width:760px){.sticky.on{display:flex}}
+</style>
+</head>
+<body>
+
+<div class="bar">Buy the beginner course, get 1,000+ pattern ebooks FREE · instant access</div>
+
+<nav>
+ <div class="in">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="Learn Crochet with Sana logo"><span>with Sana</span></a>
+  <div class="links"><a href="#inside">What's inside</a><a href="#tidbits">Tidbits</a><a href="#story">My story</a><a href="#faq">FAQ</a></div>
+  <a class="btn buy" href="#offer">Start learning</a>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="in">
+  <div class="stage">
+   <video id="heroVid" src="img/hero-7days.mp4" poster="img/hero-7days.jpg" autoplay muted loop playsinline preload="auto" aria-label="A beginner's crochet week: first loops, first stitches, lace, then a finished bag"></video>
+   <div class="hv-top">
+    <h1>Learn To Crochet in 7 Days<span>Create Anything To Use or Sell</span></h1>
+   </div>
+   <p class="hv-beat" id="beat" aria-hidden="true">Day 1 · your very first loop</p>
+  </div>
+  <div class="hero-copy">
+   <div class="hand">You don't need talent. Just a hook and a little patience.</div>
+   <p class="lead">A gentle, step-by-step beginner course by Sana, and when you join you get <b>1,000+ step-by-step pattern ebooks completely free</b>: bags, toys, flowers, baby gifts and more, so you'll never run out of things to make.</p>
+   <div class="price"><b class="p-price">$27</b><span>one-time payment · no subscription</span></div>
+   <a class="btn buy" href="#offer">Yes, teach me to crochet</a>
+   <ul class="trust"><li>Instant access</li><li>Watch on your phone</li><li>Yours forever</li><li class="p-guar">7-day refund</li></ul>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="inside">
+ <div class="in">
+  <div class="hand">Bags, pouches, dresses, toys and so much more</div>
+  <h2>Learn in 7 Days. Then Create Anything You Want.</h2>
+  <div class="makes" aria-label="Things you can crochet">
+   <figure><img src="img/makes/bag.jpg" alt="Crochet market bags" width="480" height="480" loading="lazy"><figcaption>Market bags</figcaption></figure>
+   <figure><img src="img/makes/pouch.jpg" alt="Crochet pouches" width="480" height="480" loading="lazy"><figcaption>Pouches</figcaption></figure>
+   <figure><img src="img/makes/dress.jpg" alt="Crochet dresses" width="480" height="480" loading="lazy"><figcaption>Dresses</figcaption></figure>
+   <figure><img src="img/makes/teddy.jpg" alt="Crochet toys" width="480" height="480" loading="lazy"><figcaption>Toys</figcaption></figure>
+   <figure><img src="img/makes/zip-pouch.jpg" alt="Crochet zip purses" width="480" height="480" loading="lazy"><figcaption>Zip purses</figcaption></figure>
+   <figure><img src="img/makes/cardigan.jpg" alt="Crochet cardigans" width="480" height="480" loading="lazy"><figcaption>Cardigans</figcaption></figure>
+   <figure><img src="img/makes/bunny.jpg" alt="Crochet amigurumi" width="480" height="480" loading="lazy"><figcaption>Amigurumi</figcaption></figure>
+   <figure><img src="img/makes/hat.jpg" alt="Crochet hats" width="480" height="480" loading="lazy"><figcaption>Hats</figcaption></figure>
+   <figure><img src="img/makes/cushion.jpg" alt="Crochet cushions" width="480" height="480" loading="lazy"><figcaption>Cushions</figcaption></figure>
+   <figure><img src="img/makes/tote.jpg" alt="Crochet totes" width="480" height="480" loading="lazy"><figcaption>Totes</figcaption></figure>
+   <figure><img src="img/makes/toadstool.jpg" alt="Crochet little gifts" width="480" height="480" loading="lazy"><figcaption>Little gifts</figcaption></figure>
+  </div>
+  <h2 class="give"><span class="gl">I give you:</span>
+   <span class="gv"><svg class="ic ic-course" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="34" rx="6" class="scr"/><path d="M27 21 L40 29 L27 37 Z" class="play"/><path d="M22 54 H42" class="stand"/><path class="yarn" d="M10 46 C18 56 30 40 38 50 S54 52 58 44"/></svg>Course</span>
+   <span class="plus">+</span>
+   <span class="gv"><svg class="ic ic-book" viewBox="0 0 64 64" aria-hidden="true"><path class="cover" d="M32 16 C24 11 14 11 6 14 V50 C14 47 24 47 32 52 C40 47 50 47 58 50 V14 C50 11 40 11 32 16 Z"/><path class="spine" d="M32 16 V52"/><path class="pg pg1" d="M32 17 C38 13 46 13 54 15 V48 C46 46 38 46 32 50 Z"/><path class="pg pg2" d="M32 17 C38 13 46 13 54 15 V48 C46 46 38 46 32 50 Z"/><path class="heart" d="M44 7 c1.5-3 6-2.5 6 .8 0 2.6-3.3 4.4-6 6.8-2.7-2.4-6-4.2-6-6.8 0-3.3 4.5-3.8 6-.8z"/></svg>Books</span>
+  </h2>
+  <p class="lead" style="text-align:center;margin-inline:auto">The course teaches you every stitch. The 1,000+ books give you a lifetime of projects to make, keep or sell.</p>
+  <div class="two">
+   <article class="card">
+    <div style="aspect-ratio:16/9"><video class="v" src="img/loop-hook.mp4" poster="img/loop-hook.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Close-up of a crochet hook pulling white yarn through a loop"></video></div>
+    <div class="body">
+     <span class="tag">The course</span>
+     <h3>Crochet from zero, in small happy steps</h3>
+     <p>Short lessons you can follow on your phone, slowed down so you can see every move of the hook.</p>
+     <ol class="mods" id="mods"></ol>
+    </div>
+   </article>
+   <article class="card">
+    <div style="aspect-ratio:16/9"><video class="v" src="img/loop-squares.mp4" poster="img/loop-squares.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Colourful crocheted granny squares beside a skein of cream yarn"></video></div>
+    <div class="body">
+     <span class="tag">FREE with the course</span>
+     <h3>1,000+ step-by-step pattern ebooks, free</h3>
+     <p>Printable PDFs with materials, hook size and row-by-row instructions. Pick a project, follow along, finish something beautiful.</p>
+     <div class="lib" id="lib"></div>
+     <p class="fine">Open them on any phone, tablet or computer, or print the ones you love.</p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="shelf" id="library" aria-label="A peek inside the free ebook library">
+ <div class="in band" style="padding-bottom:18px">
+  <span class="freebadge">FREE with the course</span>
+  <h2>1,000+ step-by-step ebooks, yours free when you join</h2>
+  <p class="lead">You don't pay anything extra for these. Buy the course and the whole library comes with it: bags, toys, flowers, baby gifts, home decor and more. Here's a tiny peek. Tap a cover to pause.</p>
+ </div>
+ <div class="row" id="row1"></div>
+ <div class="row rev" id="row2"></div>
+ <div class="in" style="text-align:center;padding:22px 18px 0"><a class="btn buy" href="#offer">Get all 1,000+ free with the course</a></div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>How it works</h2>
+  <div class="steps">
+   <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="18" width="44" height="32" rx="6"/><path d="M10 28h44M18 40h10"/></svg><h3>Join once</h3><p>One payment. No monthly fees, ever.</p></div>
+   <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v30M20 30l12 12 12-12M12 52h40"/></svg><h3>Get instant access</h3><p>Your course login and ebook library arrive by email in minutes.</p></div>
+   <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 L44 14 C47 10 52 14 49 18 L46 21"/><circle cx="40" cy="44" r="10"/><path d="M34 40c4-2 8 4 12 2"/></svg><h3>Start your first stitch</h3><p>Grab any hook and yarn. Lesson one starts with a single chain.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band tid" id="tidbits">
+ <div class="in">
+  <div class="hand">Free little lessons</div>
+  <h2>Crochet tidbits</h2>
+  <p class="lead">A taste of how Sana teaches. Swipe through, try one tonight.</p>
+  <div class="ctrl"><button type="button" id="prev" aria-label="Previous tip">‹</button><button type="button" id="next" aria-label="Next tip">›</button></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Crochet tips"></div>
+
+  <div class="dec">
+   <label for="abbr">Pattern looks like secret code? Type an abbreviation:</label>
+   <input id="abbr" type="text" placeholder="try: sc, dc, ch, sl st" autocomplete="off" autocapitalize="off">
+   <div class="out" id="out" aria-live="polite">Patterns use short codes for stitches. Type one above, or tap a chip.</div>
+   <div class="chips" id="chips"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band reviews" id="reviews" hidden>
+ <div class="in">
+  <div class="hand">Little wins, shared with love</div>
+  <h2>What Our Students Say</h2>
+  <p class="demo-note" id="demoNote" hidden>Demo reviews for previewing the layout. Replace them with real student reviews (and turn off <code>showDemoReviews</code>) before you launch.</p>
+  <div class="revs" id="revs"></div>
+ </div>
+</section>
+
+<section class="band story" id="story">
+ <div class="in">
+  <div class="polar"><img src="img/sana-story.jpg" alt="Sana at her table, smiling down at her work" width="600" height="600" loading="lazy"><span>me, at my happiest ♡</span></div>
+  <div>
+   <div class="hand">My story</div>
+   <h2>Hi, I'm Sana. Crochet gave me a home.</h2>
+   <div id="storyText">
+    <p>I grew up without a mum or dad to tuck me in. I was an orphan, moved from one place to the next, carrying everything I owned in one small bag. Nothing ever felt like it was really mine.</p>
+    <p>Then one rainy afternoon, a kind woman who volunteered with us sat down beside me with a ball of pink yarn and a little silver hook. "Watch," she said, and pulled one loop through another. Then another. Then another. I was so clumsy. My first chain was crooked and tight, and I cried when it fell apart. She just smiled and said, <em>"Again, sweetheart. Every stitch counts."</em></p>
+    <p>That night I made a tiny, wonky square. It was the first thing in the world I had ever made, and it was mine.</p>
+    <p class="quote">"I didn't have a family to pass things down to me. So crochet became the thing I could pass on."</p>
+    <p>Today I live in Seattle, where the rain still taps on my window while I crochet. I make bags, little toys and blankets, and I sell them to people who want something made with love. But my favourite thing of all is teaching. When a beginner sends me a photo of their first lopsided square, I feel that same warm, rainy-afternoon feeling all over again.</p>
+    <p>I made this course for anyone who has ever thought, <em>"I'm not crafty."</em> You are. You just haven't been shown yet. Let me sit beside you, the way someone once sat beside me.</p>
+   </div>
+   <div class="sign">Sana</div>
+  </div>
+ </div>
+</section>
+
+<section class="band fit">
+ <div class="in">
+  <h2>Is this for you?</h2>
+  <div class="two">
+   <div class="yes"><h3>Perfect if you…</h3><ul>
+    <li>have never held a crochet hook, or gave up after a confusing video</li>
+    <li>want a calm, screen-free hobby that quiets a busy mind</li>
+    <li>love handmade gifts for birthdays, babies and holidays</li>
+    <li>dream of selling bags, toys or decor you made yourself</li>
+   </ul></div>
+   <div class="no"><h3>Maybe not if you…</h3><ul>
+    <li>want a physical kit shipped to you (this is all digital)</li>
+    <li>are already an advanced crocheter looking for expert techniques</li>
+    <li>won't spend even 15 minutes a day with a hook</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band offer" id="offer">
+ <div class="in">
+  <div class="box">
+   <span class="ribbon">Everything included</span>
+   <div class="hand">Ready for your first stitch?</div>
+   <h2>The Sana Beginner Bundle</h2>
+   <ul id="incl"></ul>
+   <div class="price" style="justify-content:center"><b class="p-price">$27</b><span>for the course, with all 1,000+ ebooks included free</span></div>
+   <a class="btn buy" id="buyMain" href="#offer">Get instant access</a>
+   <div class="guar">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L40 10 V22 C40 33 33 41 24 44 C15 41 8 33 8 22 V10 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 24 l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    <span class="p-guartext">Try it for 7 days. If crochet doesn't make you smile, email me and I'll refund you. No hard feelings.</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band faq" id="faq">
+ <div class="in">
+  <h2>Questions, answered</h2>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<section class="band join">
+ <div class="in">
+  <div class="hand">You won't be learning alone</div>
+  <h2>Join our circle of beginners</h2>
+  <p class="lead">Share your wobbly first piece, ask questions, cheer each other on. Everyone started with one crooked chain.</p>
+  <div class="circlevid"><video class="v" src="img/loop-hero.mp4" poster="img/loop-hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Hands crocheting a granny square at a table covered with colourful finished squares"></video></div>
+  <a class="btn ghost" id="fb" href="https://www.facebook.com/">Follow Learn Crochet With Sana</a>
+ </div>
+</section>
+
+<footer>
+ <span class="script">Learn Crochet with Sana</span>
+ <p style="margin:8px auto 0">Made with love (and a lot of yarn) in Seattle. Digital product: no physical items are shipped.</p>
+</footer>
+
+<div class="sticky" id="sticky"><div>+ 1,000 FREE ebooks<b class="p-price">$27</b></div><a class="btn buy" href="#offer">Start learning</a></div>
+
+<script>
+{
+ // ===== Edit these to match your business =====
+ const CONFIG = {
+  price: '$27',                 // shown everywhere on the page
+  checkoutUrl: '',              // paste your Gumroad / Stripe / Razorpay / Payhip link here
+  refundDays: 7,                // set 0 to hide the refund promise
+  email: 'hello@yourdomain.com',
+  facebook: 'https://www.facebook.com/',
+  showDemoReviews: true         // DEMO ONLY: set false before launch; real reviews (demo: false) always show
+ };
+
+ const MODS = [
+  ['Meet your hook and yarn', 'Which hook to buy, how to hold it, and the slip knot.'],
+  ['Chain & slip stitch', 'Your very first stitches, slowed right down.'],
+  ['The big three stitches', 'Single, half-double and double crochet.'],
+  ['Reading a pattern', 'Abbreviations, rows, counting and fixing mistakes.'],
+  ['Working in the round', 'The magic ring, the start of every toy and square.'],
+  ['Your first granny square', 'The classic that unlocks blankets, bags and more.'],
+  ['First real projects & finishing', 'A little pouch and a tiny amigurumi friend, finished like a pro and ready to use, gift or sell.']
+ ];
+ const LIB = [['200','Amigurumi toys'],['150','Bags & purses'],['120','Granny squares'],['100','Flowers & bouquets'],['90','Home decor'],['90','Wearables'],['80','Baby gifts'],['60','Holiday makes'],['60','Keychains & minis'],['50','Blankets']];
+ const TIPS = [
+  ['Hold the hook like a pencil','Relax your grip. A tight hand makes tight, tiny stitches that are hard to work into.','pencil grip','<path d="M30 80 L190 30" /><path class="r" d="M190 30 l10 -4 -6 9"/><path d="M60 95 C80 60 120 60 130 80"/>'],
+  ['Never count the loop on your hook','When you count chains, the loop sitting on the hook is not a stitch. Every beginner gets caught once!','counting','<path d="M30 60 c10-18 30-18 40 0 c10-18 30-18 40 0 c10-18 30-18 40 0"/><circle class="r" cx="205" cy="60" r="14"/><path class="r" d="M195 48 l20 24"/>'],
+  ['Mark your first stitch','Clip a stitch marker into the first stitch of a round. No marker? A bobby pin or a paperclip works perfectly.','tiny hack','<circle cx="130" cy="55" r="36"/><path class="r" d="M130 19 v-10 a6 6 0 0 1 12 0 v22"/>'],
+  ['Front loop vs back loop','Each stitch has two loops on top. Working into just one makes a pretty ridge, great for texture.','texture','<path d="M40 70 C70 30 110 30 130 70"/><path class="r" d="M130 70 C150 30 190 30 220 70"/>'],
+  ['Start with a light, smooth yarn','Pick a light colour in medium (worsted) weight. Dark or fluffy yarn hides your stitches.','buying tip','<circle cx="80" cy="56" r="34"/><path d="M52 40 c20 10 40 10 56 0 M48 58 c22 10 44 10 64 0 M54 76 c18 8 36 8 52 0"/><path class="r" d="M114 56 C150 70 170 40 210 60"/>'],
+  ['Wonky is welcome','Your first square will not be perfect. Keep it. In a month you will look at it and smile at how far you came.','Sana says','<path class="r" d="M130 40 C138 20 168 22 166 44 C165 60 148 72 130 88 C112 72 95 60 94 44 C92 22 122 20 130 40"/>'],
+  ['Crochet means "small hook"','The word comes from French. And there is still no machine that can truly copy it: crochet is made by hand.','fun fact','<path d="M40 80 L190 30"/><path class="r" d="M190 30 c8 -4 14 4 6 10 l-8 2"/>']
+ ];
+ const ABBR = {ch:['chain','The foundation: pull yarn through the loop on your hook.'],sc:['single crochet','Short, tight stitch. Perfect for toys and bags.'],hdc:['half double crochet','In-between height, quick and cosy.'],dc:['double crochet','Tall, airy stitch used in granny squares and blankets.'],tr:['treble crochet','Extra-tall stitch, wrap twice before you start.'],'sl st':['slip stitch','The tiniest stitch, used to join and move along.'],st:['stitch','One stitch.'],sts:['stitches','More than one stitch.'],inc:['increase','Two stitches in the same stitch: makes it grow.'],dec:['decrease','Join two stitches into one: makes it shrink.'],mr:['magic ring','An adjustable loop to start working in the round.'],blo:['back loop only','Work into the back loop for a ridged texture.'],flo:['front loop only','Work into the front loop only.'],yo:['yarn over','Wrap the yarn over your hook.'],rnd:['round','One full circle of stitches.'],rep:['repeat','Do the marked steps again.'],sk:['skip','Skip the next stitch.']};
+ const FAQ = [
+  ['I have never crocheted. Is this really for me?','Yes. The course starts with how to hold the hook and make a slip knot. If you can hold a pencil, you can crochet.'],
+  ['What do I need to start?','One crochet hook (4–5 mm is perfect to start) and one ball of smooth, light-coloured medium-weight yarn. That is it.'],
+  ['Are the 1,000 ebooks really free?','Yes. They come free with the course. There is no separate price, no extra checkout and no subscription. Buy the course once and the full ebook library is yours to keep.'],
+  ['How do I get the course and ebooks?','Right after checkout you get an email with your course login and a download link for the ebook library.'],
+  ['Can I watch on my phone?','Yes. Lessons and PDFs work on phones, tablets and computers. You can also print any pattern.'],
+  ['Is there a monthly fee?','No. You pay once and keep lifetime access.'],
+  ['Which crochet terms are used?','US crochet terms. The course explains every abbreviation, and the decoder above is a quick cheat sheet.'],
+  ['Can I sell what I make?','Yes, you can sell the finished items you make. Please don\'t share or resell the course or pattern files.'],
+  ['What if I don\'t like it?','__REFUND__']
+ ];
+
+ const BOOKS = [ // [title, category, cover colour, photo file in img/books]
+  ['Market Mesh Bag','Bags','#f3e1d6','mesh-bag'],
+  ['Toadstool Mushroom','Amigurumi toys','#f9dcdc','toadstool'],
+  ['Sunflower Bunny','Amigurumi toys','#fbe3c4','bunny-sunflowers'],
+  ['Granny Square Cardigan','Wearables','#f3e1d6','granny-cardigan'],
+  ['Sunburst Granny Square','Granny squares','#fde0e6','sunburst-square'],
+  ['Star Cushion','Home decor','#fde0e6','star-pillow'],
+  ['Forget-me-not Flowers','Flowers','#d8eef0','forget-me-nots'],
+  ['Cozy Teddy Bear','Amigurumi toys','#efe6da','teddy'],
+  ['First Baby Booties','Baby gifts','#fde2c8','baby-booties'],
+  ['Ruffle Bucket Hat','Wearables','#fff1c9','bucket-hat'],
+  ['Two-Tone Basket Bag','Bags','#efe6da','basket-bag'],
+  ['Rainbow Coasters','Home decor','#fde0e6','coasters'],
+  ['Lilac Crochet Shrug','Wearables','#f3d9f0','lilac-shrug'],
+  ['Little Angel','Holiday makes','#f3d9f0','little-angel'],
+  ['Potted Daisy','Flowers','#e6f3d6','potted-daisy'],
+  ['Thank-You Flower Pot','Flowers','#e6f3d6','thank-you-pot'],
+  ['Patchwork Granny Blanket','Blankets','#f9dcdc','patchwork-blanket'],
+  ['Bunny in Overalls','Amigurumi toys','#e6f3d6','overalls-bunny'],
+  ['Bunny with Carrot','Amigurumi toys','#ece4f6','bunny-carrot'],
+  ['Flower Granny Cushion','Granny squares','#fde2c8','granny-pillow'],
+  ['Striped Market Shopper','Bags','#fde0e6','market-shopper'],
+  ['Jolly Santa','Holiday makes','#f9dcdc','santa'],
+  ['Elephant Pacifier Clip','Baby gifts','#e4ecfb','elephant-clip'],
+  ['Rose Basket','Flowers','#fde0e6','rose-basket'],
+  ['Pocket Heart','Keychains & minis','#fde0e6','pocket-heart'],
+  ['Woodland Fawn','Amigurumi toys','#f6efe4','woodland-fawn'],
+  ['Flower Garden Tote','Bags','#e6f3d6','flower-tote'],
+  ['Round Mandala Rug','Home decor','#e4ecfb','round-rug'],
+  ['Mesh Summer Sweater','Wearables','#e4efe0','mesh-sweater'],
+  ['Beach Summer Set','Wearables','#fff1c9','summer-set'],
+  ['Snuggle Bunnies','Amigurumi toys','#f6efe4','snuggle-bunnies'],
+  ['Rainbow Stripe Throw','Blankets','#fff1c9','rainbow-throw'],
+  ['Flower Bowl Filler','Home decor','#d8eef0','flower-bowl']
+ ];
+ const book = b => `<button type="button" class="book" style="--c:${b[2]}" aria-label="${b[0]} ebook, ${b[1]}, free with the course"><span class="free">FREE</span><img src="img/books/${b[3]}.jpg" alt="" width="300" height="400" loading="lazy"><div><b>${b[0]}</b><small>${b[1]}</small></div></button>`;
+ const half = Math.ceil(BOOKS.length / 2), r1 = BOOKS.slice(0, half), r2 = BOOKS.slice(half);
+ // each row holds its covers twice, so sliding by half its width loops without a seam
+ document.getElementById('row1').innerHTML = [...r1, ...r1].map(book).join('');
+ document.getElementById('row2').innerHTML = [...r2, ...r2].map(book).join('');
+ document.querySelectorAll('.row').forEach(r => r.addEventListener('click', () => r.classList.toggle('paused')));
+ // testimonials. Add real ones with demo: false. Demo ones only show while CONFIG.showDemoReviews is true.
+ const REVIEWS = [
+  { name: 'Priya S.', place: 'Austin, TX', made: 'First granny square', stars: 5, demo: true, text: 'I had never held a hook before. Sana explains everything so slowly and kindly that by the weekend I had my first granny square. I actually cried a little.' },
+  { name: 'Emily R.', place: 'Portland, OR', made: 'Market bag', stars: 5, demo: true, text: 'The lessons are short enough to do after work. One week in, I carried my own market bag to the farmers market and three people asked where I bought it.' },
+  { name: 'Ayesha K.', place: 'Toronto, ON', made: 'Bunny for my niece', stars: 5, demo: true, text: 'The ebook library is huge. I made a little bunny for my niece and now she wants one in every colour.' },
+  { name: 'Maria G.', place: 'Miami, FL', made: 'Zip pouches to sell', stars: 5, demo: true, text: 'I started selling small pouches at a weekend craft fair. The patterns are clear and the course gave me the confidence to try.' },
+  { name: 'Hannah L.', place: 'Leeds, UK', made: 'Cosy beanie', stars: 4, demo: true, text: 'Crochet has become my calm time. No phone, just yarn and a cup of tea. The slowed-down videos made all the difference.' },
+  { name: 'Fatima N.', place: 'Dubai, UAE', made: 'Granny square cardigan', stars: 5, demo: true, text: 'I went from wobbly chains to a full cardigan. Sana feels like a friend sitting next to you.' }
+ ];
+ (() => {
+  const list = REVIEWS.filter(r => !r.demo || CONFIG.showDemoReviews);
+  if (!list.length) return;
+  const cols = ['#c4546c','#d98a5f','#7d9a6b','#8a6fb0','#5f8fb0','#b06f8a'];
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('revs').innerHTML = list.map((r, i) => `<article class="tcard">${r.demo ? '<span class="sample">SAMPLE</span>' : ''}<div class="stars" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div><blockquote>${esc(r.text)}</blockquote><span class="made">Made: ${esc(r.made)}</span><div class="who"><span class="av" style="--c:${cols[i % cols.length]}" aria-hidden="true">${esc(r.name.charAt(0))}</span><div><b>${esc(r.name)}</b><small>${esc(r.place)}</small></div></div></article>`).join('');
+  document.getElementById('reviews').hidden = false;
+  if (list.some(r => r.demo)) document.getElementById('demoNote').hidden = false;
+ })();
+ // hero video: small file on phones, day-by-day captions synced to the cut
+ (() => {
+  const v = document.getElementById('heroVid'), beat = document.getElementById('beat');
+  if (!v) return;
+  if (innerWidth < 700) v.src = 'img/hero-7days-sm.mp4';
+  const BEATS = [[0,'Day 1 · your very first loop'],[3.5,'Day 2 · stitches start to make sense'],[6.5,'Day 4 · your hands find their rhythm'],[9.9,'Day 6 · lace? You\'ve got this'],[13.3,'Day 7 · you made that ♡ use it, gift it, sell it']];
+  let cur = 0;
+  v.addEventListener('timeupdate', () => {
+   let i = 0; BEATS.forEach((b, k) => { if (v.currentTime >= b[0]) i = k; });
+   if (i === cur) return; cur = i;
+   beat.classList.add('out');
+   setTimeout(() => { beat.textContent = BEATS[i][1]; beat.classList.remove('out'); }, 380);
+  });
+ })();
+ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+
+ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const refund = CONFIG.refundDays > 0 ? `Try it for ${CONFIG.refundDays} days. If crochet doesn't make you smile, email me and I'll refund you. No hard feelings.` : '';
+
+ $$('.p-price').forEach(e => e.textContent = CONFIG.price);
+ $$('.p-guar').forEach(e => CONFIG.refundDays > 0 ? e.textContent = CONFIG.refundDays + '-day refund' : e.remove());
+ const g = $('.guar'); if (refund) $('.p-guartext').textContent = refund; else g.remove();
+ $('#fb').href = CONFIG.facebook;
+ if (CONFIG.checkoutUrl) $$('.buy').forEach(a => { if (a.id === 'buyMain' || a.closest('.hero') || a.closest('nav') || a.closest('.sticky')) a.href = CONFIG.checkoutUrl; });
+
+ $('#mods').innerHTML = MODS.map(m => `<li><div><b>${m[0]}</b><small>${m[1]}</small></div></li>`).join('');
+ $('#lib').innerHTML = LIB.map(l => `<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join('');
+ $('#incl').innerHTML = [
+  'Complete beginner crochet course (8 step-by-step modules)',
+  '<span class="freenote">FREE:</span> 1,000+ pattern ebooks (toys, bags, squares, flowers, baby gifts and more), included at no extra cost',
+  'Printable stitch & abbreviation cheat sheet',
+  'Lifetime access, watch on any device',
+  'A warm community of beginners to learn alongside'
+ ].map(x => `<li>${x}</li>`).join('');
+ $('#rail').innerHTML = TIPS.map(t => `<article class="tip"><svg viewBox="0 0 260 110" aria-hidden="true">${t[3]}</svg><span class="k">${t[2]}</span><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('');
+ $('#faqs').innerHTML = FAQ.filter(f => f[1] !== '__REFUND__' || refund).map(f => `<details><summary>${f[0]}</summary><p>${f[1] === '__REFUND__' ? refund : f[1]}</p></details>`).join('');
+
+ // hero drawing: set each stroke's length for the ink animation
+ $$('.draw path').forEach(p => p.style.setProperty('--l', Math.ceil(p.getTotalLength())));
+
+ // tip rail
+ const rail = $('#rail');
+ const step = d => { const c = rail.querySelector('.tip'); rail.scrollBy({ left: d * (c.offsetWidth + 16), behavior: 'smooth' }); };
+ $('#prev').addEventListener('click', () => step(-1));
+ $('#next').addEventListener('click', () => step(1));
+ rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+ // abbreviation decoder
+ const out = $('#out'), inp = $('#abbr');
+ const show = v => {
+  const k = v.trim().toLowerCase().replace(/\.$/, '');
+  if (!k) { out.textContent = 'Patterns use short codes for stitches. Type one above, or tap a chip.'; return; }
+  const a = ABBR[k];
+  out.innerHTML = a ? `<b>${esc(k)}</b> = ${esc(a[0])}. ${esc(a[1])}` : `Hmm, "${esc(v.trim())}" isn't in this mini list yet. The full cheat sheet in the course has them all.`;
+ };
+ inp.addEventListener('input', () => show(inp.value));
+ $('#chips').innerHTML = ['ch', 'sc', 'hdc', 'dc', 'sl st', 'inc', 'dec', 'mr', 'blo', 'yo'].map(k => `<button type="button">${k}</button>`).join('');
+ $('#chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { inp.value = e.target.textContent; show(inp.value); } });
+
+ // sticky buy bar on phones, hidden when the offer box is on screen
+ const sticky = $('#sticky'); let pastHero = false, offerOn = false;
+ const upd = () => sticky.classList.toggle('on', pastHero && !offerOn);
+ const heroObs = new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); });
+ heroObs.observe($('.hero .btn'));
+ const offerObs = new IntersectionObserver(([e]) => { offerOn = e.isIntersecting; upd(); });
+ offerObs.observe($('#offer .box'));
+}
+</script>
+</body>
+</html>
