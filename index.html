@@ -284,8 +284,25 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
 .co .btn[disabled]{opacity:.6;cursor:progress}
 .co-safe{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--soft);font-size:13px;font-weight:700;margin:0;text-align:center}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2180935369175170');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
+/></noscript>
 
 <div class="bar">Buy the beginner course, get 1,000+ pattern ebooks FREE · instant access</div>
 
@@ -778,6 +795,7 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
   })());
   const open = e => {
    e.preventDefault(); err.textContent = ''; dlg.showModal(); $('#coEmail').focus();
+   if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { value: 49, currency: 'USD' });
    loadStripe().catch(() => { loading = null; err.textContent = 'Checkout is not available right now. Please try again in a moment.'; });
   };
   $$('.buy').forEach(a => a.addEventListener('click', open));

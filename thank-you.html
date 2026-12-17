@@ -34,8 +34,25 @@ p{margin:10px 0}
 @keyframes s{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2180935369175170');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
+/></noscript>
 <main>
  <img class="logo" src="img/logo.png" alt="Learn Crochet with Sana">
 
@@ -112,6 +129,15 @@ p{margin:10px 0}
     $('#ebooks').hidden = true;
    }
    history.replaceState(null, '', location.pathname + '?payment_intent=' + encodeURIComponent(pi));   // keeps a clean, bookmarkable link
+   if (typeof fbq === 'function') {
+    const k = 'fbq_pur_' + pi;
+    let sent = false;
+    try { sent = !!localStorage.getItem(k); } catch {}
+    if (!sent) {
+     fbq('track', 'Purchase', { value: 49, currency: 'USD' }, { eventID: pi });
+     try { localStorage.setItem(k, '1'); } catch {}
+    }
+   }
    show('ok');
   } catch {
    if (tries < 4) return setTimeout(() => check(tries + 1), 1500);
