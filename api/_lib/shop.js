@@ -1,5 +1,6 @@
 // Shared helpers for the checkout functions. Every secret comes from environment variables
 // set on the host (Vercel → Project → Settings → Environment Variables). Never put keys in files.
+import { createHash } from 'node:crypto';
 import Stripe from 'stripe';
 
 const env = (k, d) => process.env[k] || d;
@@ -76,9 +77,41 @@ export async function sendAccessEmail(pi) {
 
 // Emails access once per order. Stripe metadata records that it was sent, so the
 // webhook and the thank-you page never both send it.
+const sha256 = s => createHash('sha256').update(String(s).trim().toLowerCase()).digest('hex');
+
+export async function sendMetaPurchase(pi) {
+  const pixelId = env('META_PIXEL_ID', '2180935369175170');
+  const token = env('META_CAPI_TOKEN', '');
+  if (!pixelId || !token) return false;
+  const site = env('SITE_URL', '');
+  const email = pi.metadata?.email || pi.receipt_email || '';
+  const user_data = email ? { em: [sha256(email)] } : {};
+  const value = Number(((pi.amount_received || pi.amount || 0) / 100).toFixed(2));
+  const currency = String(pi.currency || CURRENCY || 'usd').toUpperCase();
+  const payload = {
+    data: [{
+      event_name: 'Purchase',
+      event_time: Math.floor(Date.now() / 1000),
+      event_id: pi.id,
+      action_source: 'website',
+      ...(site ? { event_source_url: `${site.replace(/\/$/, '')}/thank-you.html` } : {}),
+      user_data,
+      custom_data: { value, currency }
+    }]
+  };
+  const r = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(pixelId)}/events?access_token=${encodeURIComponent(token)}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!r.ok) throw new Error('Meta CAPI ' + r.status + ' ' + (await r.text()).slice(0, 200));
+  return true;
+}
+
 export async function deliverOnce(pi) {
   if (pi.metadata.access_emailed) return false;
   await sendAccessEmail(pi);
+  try { await sendMetaPurchase(pi); } catch (e) { console.error('meta capi', e.message); }
   await stripe.paymentIntents.update(pi.id, { metadata: { access_emailed: String(Math.floor(Date.now() / 1000)) } });
   return true;
 }
