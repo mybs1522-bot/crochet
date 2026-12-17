@@ -720,9 +720,14 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
    $('#coAmount').textContent = money(cfg.amount, cfg.currency);
    if (wallets) wallets.update({ amount: cfg.amount });
    const end = cfg.launchEnds && Date.parse(cfg.launchEnds), on = end && cfg.regularAmount && end > Date.now();
-   $('#coOld').hidden = $('#coTimer').hidden = !on;
+   $('#coOld').hidden = false;
+   $('#coTimer').hidden = false;
    clearInterval(tick);
-   if (!on) return;
+   if (!on) {
+    $('#coOld').textContent = CONFIG.oldPrice;
+    return;
+   }
+   $('#coLeft').classList.remove('p-timer');
    $('#coOld').textContent = money(cfg.regularAmount, cfg.currency);
    const draw = () => {
     const ms = end - Date.now();
