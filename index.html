@@ -275,6 +275,9 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
 .co [hidden]{display:none!important}
 .co-timer .dot{width:7px;height:7px;border-radius:50%;background:var(--rose);flex:none}
 .co-timer b{color:var(--ink);font-variant-numeric:tabular-nums}
+.co-wallet{display:grid;gap:14px}
+.co-or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;font-weight:800}
+.co-or::before,.co-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .co-err{color:#b3261e;font-weight:700;font-size:14px;margin:0;min-height:1em}
 .co .btn{width:100%}
 .co .btn[disabled]{opacity:.6;cursor:progress}
@@ -492,6 +495,7 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
   <div class="co-head"><img src="img/logo.png" alt=""><div><h2 id="coTitle" class="co-title"><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>Course</span><span class="co-plus">+</span><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6 4.5 3 5.5v13C6 17.5 9.5 17.5 12 19c2.5-1.5 6-1.5 9-.5v-13C18 4.5 14.5 4.5 12 6z"/><path d="M12 6v13"/></svg>1,000+ Books</span></h2><p>Learn Crochet with Sana · instant access</p></div><button type="button" class="co-x" id="coClose" aria-label="Close checkout">×</button></div>
   <div class="co-sum"><span class="co-total">Total today</span><span class="co-price"><s id="coOld" class="p-old">$99</s><b id="coAmount" class="p-price">$49</b></span></div>
   <p class="co-timer" id="coTimer"><span class="dot"></span>Offer ends in <b id="coLeft" class="p-timer">1d 23h 59m 59s</b></p>
+  <div class="co-wallet" id="coWallet" hidden><div id="coExpress"></div><p class="co-or">or pay with card</p></div>
   <div class="co-sec"><label class="co-lab" for="coEmail">Email</label>
    <input id="coEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
    <span class="co-hint">Your course access is sent here</span></div>
@@ -500,7 +504,7 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
    <div class="co-row"><div class="co-card" id="coExp" aria-label="Expiry date"></div><div class="co-card" id="coCvc" aria-label="Security code"></div></div></div>
   <p class="co-err" id="coErr" role="alert"></p>
   <button class="btn" id="coPay" type="submit">Get Course + Books</button>
-  <p class="co-safe"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>Secure card payment by Stripe · one-time, no subscription</p>
+  <p class="co-safe"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>Secure payment by Stripe · one-time, no subscription</p>
  </form>
 </dialog>
 <div class="sticky" id="sticky"><div>+ 1,000 FREE ebooks<span class="sticky-price"><s class="p-old">$99</s><b class="p-price">$49</b></span></div><a class="btn buy" href="#offer">Start learning</a></div>
@@ -700,11 +704,12 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
  // ===== on-page Stripe card checkout (server code in /api, keys in env vars) =====
  if (!CONFIG.checkoutUrl) {
   const dlg = $('#checkout'), form = $('#coForm'), err = $('#coErr'), pay = $('#coPay'), payLabel = pay.textContent;
-  let stripe, card, cfg, loading, tick;
+  let stripe, card, cfg, loading, tick, wallets;
   const money = (a, c) => new Intl.NumberFormat(undefined, { style: 'currency', currency: c, minimumFractionDigits: a % 100 ? 2 : 0 }).format(a / 100);
   // Cut price + countdown only show when the server has a real launch deadline (LAUNCH_ENDS); after it, the regular price is charged.
   const showPrice = () => {
    $('#coAmount').textContent = money(cfg.amount, cfg.currency);
+   if (wallets) wallets.update({ amount: cfg.amount });
    const end = cfg.launchEnds && Date.parse(cfg.launchEnds), on = end && cfg.regularAmount && end > Date.now();
    $('#coOld').hidden = $('#coTimer').hidden = !on;
    clearInterval(tick);
@@ -733,6 +738,29 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
    parts[0].mount('#coNum'); parts[1].mount('#coExp'); parts[2].mount('#coCvc');
    const errs = {};
    parts.forEach((p, i) => p.on('change', e => { errs[i] = e.error ? e.error.message : ''; err.textContent = Object.values(errs).find(Boolean) || ''; }));
+   // Apple Pay / Google Pay: the button only appears on devices and browsers that support them.
+   wallets = stripe.elements({ mode: 'payment', amount: cfg.amount, currency: cfg.currency, paymentMethodTypes: ['card'], appearance: { variables: { borderRadius: '12px' } } });
+   const ece = wallets.create('expressCheckout', {
+    emailRequired: true, buttonHeight: 50, buttonType: { applePay: 'buy', googlePay: 'buy' },
+    paymentMethods: { applePay: 'auto', googlePay: 'auto', link: 'never', paypal: 'never', amazonPay: 'never', klarna: 'never' }
+   });
+   ece.on('ready', ({ availablePaymentMethods }) => { $('#coWallet').hidden = !availablePaymentMethods; });
+   ece.on('confirm', async ev => {
+    err.textContent = '';
+    const email = ev.billingDetails?.email || $('#coEmail').value.trim(), name = ev.billingDetails?.name || '';
+    try {
+     const r = await fetch('/api/create-payment-intent', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, name }) });
+     const d = await r.json();
+     if (!r.ok) throw new Error(d.error || 'Payment could not be started.');
+     const { error, paymentIntent } = await stripe.confirmPayment({ elements: wallets, clientSecret: d.clientSecret, confirmParams: { return_url: location.origin + '/thank-you.html' }, redirect: 'if_required' });
+     if (error) throw error;
+     location.href = '/thank-you.html?payment_intent=' + encodeURIComponent(paymentIntent.id) + '&redirect_status=' + paymentIntent.status;
+    } catch (x) {
+     ev.paymentFailed?.({ reason: 'fail' });
+     err.textContent = x.message || 'Payment failed. Please try again.';
+    }
+   });
+   ece.mount('#coExpress');
   })();
   const open = e => {
    e.preventDefault(); err.textContent = ''; dlg.showModal(); $('#coEmail').focus();
