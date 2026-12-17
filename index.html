@@ -212,13 +212,15 @@ details p{color:var(--soft)}
 @keyframes flip{0%,15%{transform:scaleX(1)}50%{transform:scaleX(-1)}85%,100%{transform:scaleX(-1);opacity:0}}
 @keyframes float{50%{transform:translateY(-5px) scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.ic *,.makes figure{animation:none!important}.ic-course .yarn{stroke-dashoffset:0}}
-.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:22px}
-.tcard{position:relative;background:#fff8f9;border-radius:22px;padding:16px 18px 18px;box-shadow:0 16px 30px -22px #7a2c3d99;display:flex;flex-direction:column;gap:12px}
-.tcard .tphoto{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 20%;border-radius:14px}
+.revs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:18px;scrollbar-width:thin}
+.revs .tcard{flex:0 0 min(84%,340px);scroll-snap-align:start}
+#reviews .ctrl button{border-color:var(--rose);color:var(--rose)}
+.tcard{position:relative;background:#fff8f9;border-radius:22px;padding:20px 20px 18px;box-shadow:0 16px 30px -22px #7a2c3d99;display:flex;flex-direction:column;gap:12px}
 .tcard .stars{color:#e8a33d;letter-spacing:2px;font-size:18px}
 .tcard blockquote{margin:0;font-size:16px;line-height:1.55;color:#3b2228}
 .tcard .who{display:flex;align-items:center;gap:12px;margin-top:auto}
-.tcard .av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--c)}
+.tcard .av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--c)}
+.tcard .av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
 .tcard .who b{display:block;color:#3b2228}.tcard .who small{display:block;color:#8a5a64;font-weight:700}
 .tcard .made{display:inline-block;background:#fde0e6;color:#c4546c;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;align-self:flex-start}
 .tcard .sample{position:absolute;top:14px;right:14px;background:#3b2228;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:3px 9px}
@@ -250,7 +252,10 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
 .co form{padding:26px clamp(18px,5vw,30px) 22px;display:grid;gap:16px}
 .co-head{display:flex;align-items:flex-start;gap:12px}
 .co-head img{width:48px;height:48px;border-radius:50%;flex:none}
-.co-head h2{font-size:21px;line-height:1.2;margin:0}
+.co-head h2,.co-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:20px;line-height:1.2;margin:0}
+.co-item{display:inline-flex;align-items:center;gap:5px}
+.co-ic{width:19px;height:19px;flex:none;color:var(--rose);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.co-plus{color:var(--rose);font-weight:900}
 .co-head p{margin:2px 0 0;color:var(--soft);font-size:14px;font-weight:700}
 .co-x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .co-sum{display:flex;justify-content:space-between;align-items:center;background:var(--pink2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:800}
@@ -399,23 +404,24 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
   <div class="hand">Little wins, shared with love</div>
   <h2>What Our Community Says</h2>
   <p class="demo-note" id="demoNote" hidden>Demo reviews for previewing the layout. Replace them with real student reviews (and turn off <code>showDemoReviews</code>) before you launch.</p>
-  <div class="revs" id="revs"></div>
+  <div class="ctrl"><button type="button" id="revPrev" aria-label="Previous review">‹</button><button type="button" id="revNext" aria-label="Next review">›</button></div>
+  <div class="revs" id="revs" tabindex="0" aria-label="Community reviews"></div>
  </div>
 </section>
 
 <section class="band story" id="story">
  <div class="in">
-  <div class="polar"><img src="img/sana-story.jpg" alt="Sana at her table, smiling down at her work" width="600" height="600" loading="lazy"><span>me, at my happiest ♡</span></div>
+  <div class="polar"><img src="img/sana-story.jpg?v=3" alt="Sana crocheting with white yarn at home in soft sunlight" width="600" height="600" loading="lazy" style="object-fit:cover;object-position:center 20%"><span>still smiling, one stitch at a time ♡</span></div>
   <div>
    <div class="hand">My story</div>
-   <h2>Hi, I'm Sana. Crochet gave me a home.</h2>
+   <h2>Hi, I'm Sana. Crochet helped me breathe again.</h2>
    <div id="storyText">
-    <p>I grew up without a mum or dad to tuck me in. I was an orphan, moved from one place to the next, carrying everything I owned in one small bag. Nothing ever felt like it was really mine.</p>
-    <p>Then one rainy afternoon, a kind woman who volunteered with us sat down beside me with a ball of pink yarn and a little silver hook. "Watch," she said, and pulled one loop through another. Then another. Then another. I was so clumsy. My first chain was crooked and tight, and I cried when it fell apart. She just smiled and said, <em>"Again, sweetheart. Every stitch counts."</em></p>
-    <p>That night I made a tiny, wonky square. It was the first thing in the world I had ever made, and it was mine.</p>
-    <p class="quote">"I didn't have a family to pass things down to me. So crochet became the thing I could pass on."</p>
-    <p>Today I live in Seattle, where the rain still taps on my window while I crochet. I make bags, little toys and blankets, and I sell them to people who want something made with love. Seeing a beginner share a photo of their first lopsided square brings back that same warm, rainy-afternoon feeling all over again.</p>
-    <p>I made this course for anyone who has ever thought, <em>"I'm not crafty."</em> You are. You just haven't been shown yet. Let me sit beside you, the way someone once sat beside me.</p>
+    <p>Six years ago, a winter car accident changed my life in a single evening. I lost my husband and my daughter, and when I finally woke up in the hospital weeks later, the doctors told me I would need a wheelchair for the rest of my life.</p>
+    <p>Coming home to a quiet house was the hardest part. The rooms felt too big, my legs wouldn't carry me, and my hands shook so badly I could barely hold a mug of tea. Most days I just sat by the window in Seattle, watching the rain and wishing time would stop.</p>
+    <p>Then a neighbour dropped by with a basket of soft pink yarn and a little silver crochet hook. "Just keep your hands busy for five minutes," she said. My first chain was crooked and tight, and I cried when it tangled. But the next day I tried again. One loop through another. Then another.</p>
+    <p class="quote">"I couldn't change what the accident took from me. But stitch by stitch, crochet gave my hands something gentle to hold onto."</p>
+    <p>That tiny, wonky square was the first thing in months that made me feel alive again. From my wheelchair by that same rainy window, I started making blankets, little toys, and bags—pieces filled with warmth I thought I had lost forever. Seeing someone finish their very first lopsided square brings back that quiet afternoon hope all over again.</p>
+    <p>I put this bundle together for anyone who needs a calm place to start—whether you're healing, starting over, or simply want something peaceful to make with your own two hands. You don't need talent. Just a hook, a little patience, and one first loop.</p>
    </div>
    <div class="sign">Sana</div>
   </div>
@@ -483,9 +489,9 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
 
 <dialog class="co" id="checkout" aria-labelledby="coTitle">
  <form id="coForm" novalidate>
-  <div class="co-head"><img src="img/logo.png" alt=""><div><h2 id="coTitle">Course + 1,000+ Books</h2><p>Learn Crochet with Sana · instant access</p></div><button type="button" class="co-x" id="coClose" aria-label="Close checkout">×</button></div>
-  <div class="co-sum"><span class="co-total">Total today</span><span class="co-price"><s id="coOld" hidden></s><b id="coAmount">$49</b></span></div>
-  <p class="co-timer" id="coTimer" hidden><span class="dot"></span>Launch price ends in <b id="coLeft"></b></p>
+  <div class="co-head"><img src="img/logo.png" alt=""><div><h2 id="coTitle" class="co-title"><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>Course</span><span class="co-plus">+</span><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6 4.5 3 5.5v13C6 17.5 9.5 17.5 12 19c2.5-1.5 6-1.5 9-.5v-13C18 4.5 14.5 4.5 12 6z"/><path d="M12 6v13"/></svg>1,000+ Books</span></h2><p>Learn Crochet with Sana · instant access</p></div><button type="button" class="co-x" id="coClose" aria-label="Close checkout">×</button></div>
+  <div class="co-sum"><span class="co-total">Total today</span><span class="co-price"><s id="coOld" class="p-old">$99</s><b id="coAmount" class="p-price">$49</b></span></div>
+  <p class="co-timer" id="coTimer"><span class="dot"></span>Offer ends in <b id="coLeft" class="p-timer">1d 23h 59m 59s</b></p>
   <div class="co-sec"><label class="co-lab" for="coEmail">Email</label>
    <input id="coEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
    <span class="co-hint">Your course access is sent here</span></div>
@@ -603,7 +609,7 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
   if (!list.length) return;
   const cols = ['#c4546c','#d98a5f','#7d9a6b','#8a6fb0','#5f8fb0','#b06f8a'];
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  document.getElementById('revs').innerHTML = list.map((r, i) => `<article class="tcard">${r.demo ? '<span class="sample">SAMPLE</span>' : ''}${r.photo ? `<img class="tphoto" src="${esc(r.photo)}" alt="${esc(r.name)} crocheting" loading="lazy">` : ''}<div class="stars" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div><blockquote>${esc(r.text)}</blockquote><span class="made">Made: ${esc(r.made)}</span><div class="who"><span class="av" style="--c:${cols[i % cols.length]}" aria-hidden="true">${esc(r.name.charAt(0))}</span><div><b>${esc(r.name)}</b><small>${esc(r.place)}</small></div></div></article>`).join('');
+  document.getElementById('revs').innerHTML = list.map((r, i) => `<article class="tcard">${r.demo ? '<span class="sample">SAMPLE</span>' : ''}<div class="stars" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div><blockquote>${esc(r.text)}</blockquote><span class="made">Made: ${esc(r.made)}</span><div class="who"><span class="av" style="--c:${cols[i % cols.length]}"${r.photo ? '' : ' aria-hidden="true"'}>${r.photo ? `<img src="${esc(r.photo)}" alt="${esc(r.name)}" loading="lazy">` : esc(r.name.charAt(0))}</span><div><b>${esc(r.name)}</b><small>${esc(r.place)}</small></div></div></article>`).join('');
   document.getElementById('reviews').hidden = false;
   if (list.some(r => r.demo)) document.getElementById('demoNote').hidden = false;
  })();
@@ -680,12 +686,15 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
  // hero drawing: set each stroke's length for the ink animation
  $$('.draw path').forEach(p => p.style.setProperty('--l', Math.ceil(p.getTotalLength())));
 
- // tip rail
- const rail = $('#rail');
- const step = d => { const c = rail.querySelector('.tip'); rail.scrollBy({ left: d * (c.offsetWidth + 16), behavior: 'smooth' }); };
- $('#prev').addEventListener('click', () => step(-1));
- $('#next').addEventListener('click', () => step(1));
- rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+ // tip & review rails
+ const bindRail = (box, sel, prev, next) => {
+  const step = d => { const c = box.querySelector(sel); if (c) box.scrollBy({ left: d * (c.offsetWidth + 16), behavior: 'smooth' }); };
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+ };
+ bindRail($('#rail'), '.tip', $('#prev'), $('#next'));
+ bindRail($('#revs'), '.tcard', $('#revPrev'), $('#revNext'));
 
 
  // ===== on-page Stripe card checkout (server code in /api, keys in env vars) =====

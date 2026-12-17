@@ -34,7 +34,14 @@ export async function paidOrder(piId) {
   return pi;
 }
 
-export const access = () => ({ courseUrl: env('COURSE_URL', ''), ebooksUrl: env('EBOOKS_URL', '') });
+const DEFAULT_DELIVERY_URL = 'https://drive.google.com/drive/folders/1nPBjE2lF69x2nd7lGw9O8EhKV7bhMch6?usp=sharing';
+
+export const access = () => {
+  const courseUrl = env('COURSE_URL', DEFAULT_DELIVERY_URL);
+  const rawEbooks = env('EBOOKS_URL', '');
+  const ebooksUrl = rawEbooks && rawEbooks !== courseUrl ? rawEbooks : '';
+  return { courseUrl, ebooksUrl };
+};
 
 // Sends the course-access email through Resend (resend.com).
 export async function sendAccessEmail(pi) {
@@ -43,10 +50,14 @@ export async function sendAccessEmail(pi) {
   const site = env('SITE_URL', '');
   const support = env('SUPPORT_EMAIL', '');
   const btn = (href, label) => `<a href="${esc(href)}" style="display:inline-block;background:#c4546c;color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;margin:6px 0">${esc(label)}</a>`;
+  const buttons = ebooksUrl
+    ? `${btn(courseUrl, 'Open the course')}<br>${btn(ebooksUrl, 'Get the 1,000+ ebooks')}`
+    : btn(courseUrl, 'Open your course & 1,000+ ebooks');
   const html = `<div style="font-family:Nunito,Arial,sans-serif;max-width:520px;margin:0 auto;color:#3b2228;line-height:1.6">
   <h1 style="font-size:26px;margin:0 0 6px">Welcome, ${esc(name)}!</h1>
   <p>Thank you for joining <b>Learn Crochet with Sana</b>. Your course and your 1,000+ pattern ebooks are ready.</p>
-  <p>${courseUrl ? btn(courseUrl, 'Open the course') : ''}<br>${ebooksUrl ? btn(ebooksUrl, 'Get the 1,000+ ebooks') : ''}</p>
+  <p>${buttons}</p>
+  <p style="font-size:14px;color:#6e4f56;word-break:break-all">Direct access link: <a href="${esc(courseUrl)}">${esc(courseUrl)}</a></p>
   <p>Start with Day 1: just your hook, some yarn and 20 quiet minutes.</p>
   ${site ? `<p>Lost this email later? Your access page: <a href="${esc(site)}/thank-you.html?payment_intent=${esc(pi.id)}">open it here</a>.</p>` : ''}
   ${support ? `<p>Questions? Just reply or write to <a href="mailto:${esc(support)}">${esc(support)}</a>.</p>` : ''}

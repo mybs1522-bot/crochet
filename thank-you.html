@@ -48,8 +48,8 @@ p{margin:10px 0}
   <p class="hand">You're in!</p>
   <h1>Welcome, <span id="name">friend</span> 🧶</h1>
   <p class="soft">Your course and your 1,000+ pattern ebooks are ready. Bookmark this page, it's your access page.</p>
-  <a class="btn" id="course" href="#" target="_blank" rel="noopener">Open the course</a>
-  <a class="btn ghost" id="ebooks" href="#" target="_blank" rel="noopener">Get the 1,000+ pattern ebooks</a>
+  <a class="btn" id="course" href="https://drive.google.com/drive/folders/1nPBjE2lF69x2nd7lGw9O8EhKV7bhMch6?usp=sharing" target="_blank" rel="noopener">Open your course &amp; 1,000+ ebooks</a>
+  <a class="btn ghost" id="ebooks" href="#" target="_blank" rel="noopener" hidden>Get the 1,000+ pattern ebooks</a>
   <ol class="steps">
    <li><b class="n">1</b><span>Grab any hook and a ball of smooth, light-coloured yarn.</span></li>
    <li><b class="n">2</b><span>Open Day 1 and give it 20 quiet minutes.</span></li>
@@ -78,6 +78,7 @@ p{margin:10px 0}
 </main>
 <script>
 {
+ const DEFAULT_DELIVERY_URL = 'https://drive.google.com/drive/folders/1nPBjE2lF69x2nd7lGw9O8EhKV7bhMch6?usp=sharing';
  const $ = s => document.querySelector(s);
  const show = id => ['loading', 'ok', 'pending', 'fail'].forEach(k => $('#' + k).hidden = k !== id);
  const q = new URLSearchParams(location.search);
@@ -98,8 +99,18 @@ p{margin:10px 0}
    $('#name').textContent = d.name || 'friend';
    $('#email').textContent = d.email || 'your email';
    if (!d.emailed) $('#mailNote').textContent = 'Your access email is on its way.';
-   d.courseUrl ? $('#course').href = d.courseUrl : $('#course').hidden = true;
-   d.ebooksUrl ? $('#ebooks').href = d.ebooksUrl : $('#ebooks').hidden = true;
+   const courseUrl = d.courseUrl || DEFAULT_DELIVERY_URL;
+   const ebooksUrl = d.ebooksUrl && d.ebooksUrl !== courseUrl ? d.ebooksUrl : '';
+   $('#course').href = courseUrl;
+   $('#course').hidden = false;
+   if (ebooksUrl) {
+    $('#course').textContent = 'Open the course';
+    $('#ebooks').href = ebooksUrl;
+    $('#ebooks').hidden = false;
+   } else {
+    $('#course').textContent = 'Open your course & 1,000+ ebooks';
+    $('#ebooks').hidden = true;
+   }
    history.replaceState(null, '', location.pathname + '?payment_intent=' + encodeURIComponent(pi));   // keeps a clean, bookmarkable link
    show('ok');
   } catch {
