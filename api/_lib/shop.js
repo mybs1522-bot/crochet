@@ -66,7 +66,7 @@ export async function sendAccessEmail(pi) {
     method: 'POST',
     headers: { authorization: `Bearer ${env('RESEND_API_KEY', '')}`, 'content-type': 'application/json' },
     body: JSON.stringify({
-      from: env('MAIL_FROM', 'Learn Crochet with Sana <onboarding@resend.dev>'),
+      from: env('MAIL_FROM', 'Learn Crochet with Sana <orders@learncrochet.org>'),
       to: [to], subject: 'Your crochet course is ready 🧶', html,
       ...(support ? { reply_to: support } : {})
     })

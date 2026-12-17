@@ -26,7 +26,7 @@ The secret key you pasted into the chat should be treated as exposed. In Stripe,
 | `STRIPE_PUBLISHABLE_KEY` | your `pk_live_…` |
 | `STRIPE_WEBHOOK_SECRET` | from step 3 |
 | `RESEND_API_KEY` | from step 4 |
-| `MAIL_FROM` | `Learn Crochet with Sana <hello@learncrochet.org>` |
+| `MAIL_FROM` | `Learn Crochet with Sana <orders@learncrochet.org>` |
 | `SUPPORT_EMAIL` | the address buyers can write to |
 | `COURSE_URL` | the link where the course lives |
 | `EBOOKS_URL` | the link to the 1,000+ ebooks (for example a Google Drive folder) |
