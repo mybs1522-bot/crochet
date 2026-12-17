@@ -105,7 +105,8 @@ nav .btn{min-height:44px;padding:8px 18px;font-size:15px;white-space:nowrap}
 .shelf{background:var(--pink2);padding-bottom:clamp(40px,6vw,72px);overflow:hidden}
 .row{display:flex;gap:16px;width:max-content;padding:10px 0;animation:slide 38s linear infinite}
 .row.rev{animation-direction:reverse;animation-duration:42s}
-.row:hover,.row.paused{animation-play-state:paused}
+.row.paused{animation-play-state:paused}
+@media(hover:hover){.row:hover{animation-play-state:paused}}
 @keyframes slide{to{transform:translateX(-50%)}}
 .book{flex:none;width:150px;border-radius:6px 16px 16px 6px;overflow:hidden;background:var(--c);box-shadow:inset 7px 0 0 #0000001f,0 14px 24px -16px #5a1f2c90;color:#3b2228;cursor:pointer;border:0;padding:0;text-align:left;font:inherit}
 .book img{display:block;width:calc(100% - 22px);aspect-ratio:3/4;height:auto;object-fit:cover;margin:8px 8px 8px 14px;border-radius:10px}
@@ -113,7 +114,7 @@ nav .btn{min-height:44px;padding:8px 18px;font-size:15px;white-space:nowrap}
 .book{position:relative}.book .free{position:absolute;top:14px;right:14px;z-index:1;background:#c4546c;color:#fff;font-weight:900;font-size:12px;letter-spacing:.08em;padding:4px 9px;border-radius:999px;box-shadow:0 4px 10px -4px #5a1f2c99}.freebadge{display:inline-block;background:#c4546c;color:#fff;font-weight:900;padding:4px 12px;border-radius:999px;font-size:15px;letter-spacing:.04em;margin-bottom:10px}.freenote{font-weight:800;color:var(--rose)}
 .book b{display:block;font-size:14px;line-height:1.2}
 .book small{display:block;font-size:13px;color:#8a5a64;font-weight:700}
-@media(prefers-reduced-motion:reduce){.row{animation:none;overflow-x:auto;width:auto;padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){.row{animation-duration:90s}.row.rev{animation-duration:100s}}
 video.v{display:block;width:100%;height:100%;object-fit:cover}
 
 /* steps */
@@ -631,7 +632,15 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
    setTimeout(() => { beat.textContent = BEATS[i][1]; beat.classList.remove('out'); }, 380);
   });
  })();
- if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+ // Safari: Low Power Mode blocks autoplay, so start the (silent) loops on the visitor's first touch or scroll.
+ (() => {
+  const vids = [...document.querySelectorAll('video')];
+  const kick = () => vids.forEach(v => { v.muted = true; v.playsInline = true; if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); } });
+  kick();
+  const once = () => { kick(); ['touchstart', 'click', 'scroll', 'keydown'].forEach(t => removeEventListener(t, once)); };
+  ['touchstart', 'click', 'scroll', 'keydown'].forEach(t => addEventListener(t, once, { passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+ })();
 
  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -723,7 +732,7 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
    };
    draw(); tick = setInterval(draw, 1000);
   };
-  const loadStripe = () => loading ||= (async () => {
+  const loadStripe = () => loading || (loading = (async () => {
    cfg = await fetch('/api/config').then(r => r.ok ? r.json() : Promise.reject());
    showPrice();
    if (card) return;
@@ -761,7 +770,7 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
     }
    });
    ece.mount('#coExpress');
-  })();
+  })());
   const open = e => {
    e.preventDefault(); err.textContent = ''; dlg.showModal(); $('#coEmail').focus();
    loadStripe().catch(() => { loading = null; err.textContent = 'Checkout is not available right now. Please try again in a moment.'; });
